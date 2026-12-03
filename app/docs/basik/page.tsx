@@ -1,0 +1,261 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+export const metadata: Metadata = {
+  title: "Dokumentasi Tema BASIK (Shopify)",
+  description:
+    "Panduan pemasangan dan pengaturan tema Shopify BASIK: upload tema, import produk, menu, beranda, theme settings, dan section.",
+  alternates: { canonical: "/docs/basik" },
+};
+
+type Section = { id: string; title: string; body: React.ReactNode };
+
+const Code = ({ children }: { children: React.ReactNode }) => (
+  <code className="rounded bg-surface-2 px-1.5 py-0.5 text-[0.9em] text-zinc-200">{children}</code>
+);
+
+const sections: Section[] = [
+  {
+    id: "isi-paket",
+    title: "Isi paket",
+    body: (
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <Code>basik-theme.zip</Code>: file tema yang di-upload ke Shopify. Jangan diekstrak.
+        </li>
+        <li>
+          <Code>products.csv</Code>: 24 produk contoh lengkap dengan varian warna/ukuran, harga promo, tag, dan link foto.
+        </li>
+        <li>
+          <Code>photos/</Code>: 24 foto produk, dan <Code>hero-images/</Code>: gambar hero &amp; banner (sudah ikut di dalam tema).
+        </li>
+      </ul>
+    ),
+  },
+  {
+    id: "pasang-tema",
+    title: "1. Pasang tema",
+    body: (
+      <ol className="list-decimal space-y-2 pl-5">
+        <li>
+          Shopify Admin → <b>Online Store → Themes</b> → <b>Add theme</b> → <b>Upload zip file</b> → pilih <Code>basik-theme.zip</Code>.
+        </li>
+        <li>
+          Klik <b>Customize</b> untuk melihat tampilan, lalu <b>Publish</b> kalau sudah siap.
+        </li>
+        <li>
+          Tema sudah membawa pengaturan demo (warna, font, hero slider 4 slide, tile kategori, ulasan, newsletter), jadi tidak tampil kosong.
+        </li>
+      </ol>
+    ),
+  },
+  {
+    id: "import-produk",
+    title: "2. Import produk demo",
+    body: (
+      <ol className="list-decimal space-y-2 pl-5">
+        <li>
+          Hapus produk contoh bawaan Shopify (snowboard, gift card, dll.): Products → centang semua → <b>Delete products</b>.
+        </li>
+        <li>
+          Products → <b>Import</b> → pilih <Code>products.csv</Code> → <b>Upload and preview</b> → <b>Import products</b>.
+        </li>
+        <li>
+          Foto diunduh otomatis dari kolom <i>Image Src</i>. Kalau ada yang gagal, buka produknya lalu drag foto dari folder <Code>photos/</Code> (nomor file = urutan produk).
+        </li>
+      </ol>
+    ),
+  },
+  {
+    id: "menu",
+    title: "3. Menu Wanita / Pria",
+    body: (
+      <>
+        <p>
+          Menu Wanita (Atasan, Bawahan, Outer, Dress), Pria (Atasan, Bawahan, Outer), Semua Produk, dan Sale <b>langsung muncul</b> tanpa perlu membuat menu atau koleksi. Link-nya memakai tag produk dari CSV.
+        </p>
+        <p className="mt-3">
+          Ingin menu sendiri? Buat di <b>Online Store → Navigation → Main menu</b>. Item yang punya sub-item otomatis menjadi dropdown (desktop) dan akordeon (HP). Begitu menu Anda punya submenu, menu bawaan diganti. Menu bawaan bisa dimatikan di Customize → Header.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "koleksi",
+    title: "4. Koleksi (opsional)",
+    body: (
+      <>
+        <p>Buat di Products → Collections → Create collection → <b>Automated</b>:</p>
+        <ul className="mt-3 list-disc space-y-2 pl-5">
+          <li>
+            <b>Wanita</b> / <b>Pria</b>: Tag is equal to <Code>wanita</Code> / <Code>pria</Code>
+          </li>
+          <li>
+            <b>Atasan, Bawahan, Outer, Dress</b>: Tag <Code>atasan</Code> / <Code>bawahan</Code> / <Code>outer</Code> / <Code>dress</Code>
+          </li>
+          <li>
+            <b>Sale</b>: Compare-at price is greater than 0
+          </li>
+          <li>
+            <b>Pilihan</b> (untuk &quot;Pilihan Kami&quot;): Match any → Tag <Code>new</Code>, Tag <Code>best-seller</Code>, Compare-at price &gt; 0
+          </li>
+        </ul>
+        <p className="mt-3">
+          Kalau koleksi dengan nama yang sama ada, tombol dan menu otomatis membuka koleksi itu. Halaman koleksi memakai banner foto model sesuai nama koleksi, atau gambar koleksi kalau Anda memasangnya.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "beranda",
+    title: "5. Atur beranda",
+    body: (
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <b>Hero slider</b>: klik tiap Slide untuk mengganti gambar (ideal 2048 × 880 px, orang di sisi kanan), teks, dan tombol. <i>Button 1 collection handle</i> diisi nama koleksi/tag tujuan (misalnya <Code>sale</Code>). <i>Seconds per slide</i> mengatur kecepatan.
+        </li>
+        <li>
+          <b>Category tiles</b> dan <b>Featured picks</b>: pilih koleksi yang ditampilkan.
+        </li>
+        <li>
+          <b>Features bar</b>, <b>Customer reviews</b>, <b>Newsletter</b>: ubah teksnya langsung di editor.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    id: "theme-settings",
+    title: "6. Theme settings (tanpa edit kode)",
+    body: (
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <b>Colors</b>: latar, teks, teks redup, garis, kartu, warna sale, mode gelap otomatis.
+        </li>
+        <li>
+          <b>Typography</b>: font bawaan BASIK (Barlow Condensed + Inter) atau font apa pun dari Shopify font library; judul huruf kapital; ukuran judul dan teks.
+        </li>
+        <li>
+          <b>Layout</b>: jumlah produk per baris (desktop 2–5, HP 1–2), bentuk foto produk (3:4, 2:3, 1:1), sudut tombol.
+        </li>
+        <li>
+          <b>Cart</b>: batas gratis ongkir dan catatan pesanan. <b>Products</b>: warna swatch, halaman panduan ukuran, rating.
+        </li>
+        <li>
+          <b>Header</b>: logo, menu, dan item menu yang berwarna merah.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    id: "sections",
+    title: "7. Section di semua halaman",
+    body: (
+      <>
+        <p>
+          BASIK adalah tema Online Store 2.0: section bisa ditambah, dihapus, dan digeser di <b>semua halaman</b> lewat Customize → <b>Add section</b>.
+        </p>
+        <p className="mt-3">
+          Section tersedia: Hero slider, Category tiles, Featured picks, Collection list, Image with text, Rich text, Features bar, Customer reviews, Newsletter, Campaign banner, Custom Liquid, dan Apps (untuk app block dari Shopify App Store).
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "halaman-khusus",
+    title: "8. Wishlist & halaman campaign",
+    body: (
+      <ul className="list-disc space-y-2 pl-5">
+        <li>
+          <b>Wishlist</b>: Online Store → Pages → Add page, judul &quot;Wishlist&quot;, handle <Code>wishlist</Code>, template <Code>page.wishlist</Code>.
+        </li>
+        <li>
+          <b>Campaign</b> (misalnya &quot;12.12 Sale&quot;): Add page dengan template <Code>page.campaign</Code>, lalu atur judul, tanggal countdown, gambar, dan koleksi di Customize.
+        </li>
+      </ul>
+    ),
+  },
+  {
+    id: "bahasa",
+    title: "9. Bahasa Indonesia / English",
+    body: (
+      <p>
+        Tema sudah berisi terjemahan Indonesia dan English. Atur bahasa utama di Settings → Languages, lalu tambahkan bahasa kedua supaya tombol ID/EN muncul di header.
+      </p>
+    ),
+  },
+  {
+    id: "faq",
+    title: "FAQ",
+    body: (
+      <div className="space-y-4">
+        <div>
+          <p className="font-medium text-white">Setelah upload tema, produk yang tampil malah snowboard/gift card?</p>
+          <p>Itu produk contoh bawaan Shopify. Tema tidak membawa produk; hapus produk contoh lalu import <Code>products.csv</Code> (langkah 2).</p>
+        </div>
+        <div>
+          <p className="font-medium text-white">Tombol atau menu membuka semua produk, bukan kategori tertentu?</p>
+          <p>Produk belum punya tag yang sesuai dan koleksinya belum dibuat. Import ulang CSV atau buat koleksinya (langkah 4).</p>
+        </div>
+        <div>
+          <p className="font-medium text-white">Bagaimana backup tema?</p>
+          <p>Online Store → Themes → ⋯ → <b>Download theme file</b>. File .zip dikirim ke email pemilik toko.</p>
+        </div>
+      </div>
+    ),
+  },
+];
+
+export default function BasikDocsPage() {
+  return (
+    <main className="relative overflow-x-hidden">
+      <Navbar />
+
+      <div className="mx-auto max-w-3xl px-5 pb-24 pt-32 sm:px-8">
+        <span className="inline-block rounded-full bg-accent-glow px-3 py-1 text-xs font-medium text-accent">
+          Dokumentasi Tema Shopify
+        </span>
+        <h1 className="mt-4 font-heading text-4xl font-extrabold text-white sm:text-5xl">BASIK</h1>
+        <p className="mt-4 text-zinc-400">
+          Tema fashion casual untuk Shopify (Online Store 2.0). Panduan ini membawa toko Anda ke tampilan seperti live demo dalam beberapa menit.
+        </p>
+
+        <nav aria-label="Daftar isi" className="mt-10 rounded-2xl border border-white/10 bg-surface p-5">
+          <p className="text-xs font-medium uppercase tracking-widest text-zinc-500">Daftar isi</p>
+          <ol className="mt-3 grid gap-1.5 text-sm sm:grid-cols-2">
+            {sections.map((s) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className="text-zinc-300 transition hover:text-accent">
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div className="mt-12 space-y-12 leading-relaxed text-zinc-400">
+          {sections.map((s) => (
+            <section key={s.id} id={s.id} className="scroll-mt-28">
+              <h2 className="mb-4 font-heading text-2xl font-bold text-white">{s.title}</h2>
+              {s.body}
+            </section>
+          ))}
+        </div>
+
+        <div className="mt-16 rounded-2xl border border-accent/30 bg-accent-glow p-6">
+          <h2 className="font-heading text-xl font-bold text-white">Butuh bantuan?</h2>
+          <p className="mt-2 text-zinc-300">Tim Red Lens siap membantu pemasangan dan kustomisasi tema.</p>
+          <Link
+            href="/#contact"
+            className="mt-4 inline-flex rounded-full bg-accent px-6 py-2.5 text-sm font-medium text-white transition hover:brightness-110"
+          >
+            Hubungi Red Lens
+          </Link>
+        </div>
+      </div>
+
+      <Footer />
+    </main>
+  );
+}
