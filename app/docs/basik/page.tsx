@@ -29,7 +29,10 @@ const sections: Section[] = [
           <Code>products.csv</Code>: 24 produk contoh lengkap dengan varian warna/ukuran, harga promo, tag, dan link foto.
         </li>
         <li>
-          <Code>photos/</Code>: 24 foto produk, dan <Code>hero-images/</Code>: gambar hero &amp; banner (sudah ikut di dalam tema).
+          <Code>photos/</Code>: 72 foto produk (1 per warna), dan <Code>hero-images/</Code>: gambar hero &amp; banner (sudah ikut di dalam tema).
+        </li>
+        <li>
+          <Code>README.md</Code> (panduan offline), <Code>LISENSI.txt</Code>, <Code>CHANGELOG.md</Code>.
         </li>
       </ul>
     ),
@@ -114,13 +117,16 @@ const sections: Section[] = [
     body: (
       <ul className="list-disc space-y-2 pl-5">
         <li>
-          <b>Hero slider</b>: klik tiap Slide untuk mengganti gambar (ideal 2048 × 880 px, orang di sisi kanan), teks, dan tombol. <i>Button 1 collection handle</i> diisi nama koleksi/tag tujuan (misalnya <Code>sale</Code>). <i>Seconds per slide</i> mengatur kecepatan.
+          <b>Hero slider</b>: foto tampil utuh tanpa terpotong. Klik tiap Slide untuk mengganti gambar, teks, dan 2 link berpanah. Isi <i>Mobile image</i> (foto potret) kalau ingin teks di atas foto di HP. Atur <i>Text colour</i> dan <i>Text position</i>.
         </li>
         <li>
-          <b>Category tiles</b> dan <b>Featured picks</b>: pilih koleksi yang ditampilkan.
+          <b>Header</b> transparan di atas hero beranda (desktop) lalu putih saat di-scroll; upload <i>Light logo</i> kalau logo Anda gelap.
         </li>
         <li>
-          <b>Features bar</b>, <b>Customer reviews</b>, <b>Newsletter</b>: ubah teksnya langsung di editor.
+          <b>Featured picks</b> (deretan geser atau grid + link &quot;Lihat semua&quot;), <b>Split banners</b> (1–3 banner per baris), <b>Customer reviews</b>, <b>FAQ</b>, <b>Features bar</b>, <b>Newsletter</b>: ubah teks dan koleksinya di editor.
+        </li>
+        <li>
+          <b>Halaman produk</b>: pilihan warna berupa foto varian, ukuran berupa kotak, accordion Bahan &amp; Perawatan / Ukuran &amp; Fit yang bisa dihubungkan ke <b>metafield</b> (ikon <i>Connect dynamic source</i>) agar tiap produk punya isi sendiri.
         </li>
       </ul>
     ),
@@ -130,21 +136,11 @@ const sections: Section[] = [
     title: "6. Theme settings (tanpa edit kode)",
     body: (
       <ul className="list-disc space-y-2 pl-5">
-        <li>
-          <b>Colors</b>: latar, teks, teks redup, garis, kartu, warna sale, mode gelap otomatis.
-        </li>
-        <li>
-          <b>Typography</b>: font bawaan BASIK (Barlow Condensed + Inter) atau font apa pun dari Shopify font library; judul huruf kapital; ukuran judul dan teks.
-        </li>
-        <li>
-          <b>Layout</b>: jumlah produk per baris (desktop 2–5, HP 1–2), bentuk foto produk (3:4, 2:3, 1:1), sudut tombol.
-        </li>
-        <li>
-          <b>Cart</b>: batas gratis ongkir dan catatan pesanan. <b>Products</b>: warna swatch, halaman panduan ukuran, rating.
-        </li>
-        <li>
-          <b>Header</b>: logo, menu, dan item menu yang berwarna merah.
-        </li>
+        <li><b>Colors</b>: latar, teks, kotak foto, garis, sale, tombol utama &amp; sekunder, label &quot;Baru&quot;, mode gelap (default mati).</li>
+        <li><b>Typography</b>: font heading &amp; body dari Shopify font library (default Archivo), huruf kapital judul, ukuran.</li>
+        <li><b>Layout</b>: lebar halaman, produk per baris, bentuk foto produk (termasuk <i>Original</i>), radius tombol, navigasi bawah ala aplikasi di HP (default mati).</li>
+        <li><b>Cart</b>: tipe keranjang (<i>Slide-out drawer</i> atau <i>Cart page</i>), batas gratis ongkir, catatan pesanan. <b>Products</b>: swatch, panduan ukuran, rating.</li>
+        <li><b>Branding</b>: logo, tinggi logo, favicon, gambar share.</li>
       </ul>
     ),
   },
@@ -154,10 +150,13 @@ const sections: Section[] = [
     body: (
       <>
         <p>
-          BASIK adalah tema Online Store 2.0: section bisa ditambah, dihapus, dan digeser di <b>semua halaman</b> lewat Customize → <b>Add section</b>.
+          BASIK adalah tema Online Store 2.0: section bisa ditambah, dihapus, dan digeser di <b>semua halaman</b> (beranda, produk, koleksi, blog, artikel, pencarian, keranjang, kontak, 404) lewat Customize → <b>Add section</b>.
         </p>
         <p className="mt-3">
-          Section tersedia: Hero slider, Category tiles, Featured picks, Collection list, Image with text, Rich text, Features bar, Customer reviews, Newsletter, Campaign banner, Custom Liquid, dan Apps (untuk app block dari Shopify App Store).
+          Section tersedia: Hero slider, Featured picks, Split banners, Category tiles, Collection list, Image with text, Rich text, Features bar, Customer reviews, FAQ, Newsletter, Campaign banner, Contact form, Custom Liquid, dan Apps.
+        </p>
+        <p className="mt-3">
+          <b>Foto tidak terpotong</b>: section bergambar memakai bentuk foto asli secara default. Untuk bentuk tetap, atur <b>focal point</b> foto.
         </p>
       </>
     ),
@@ -187,12 +186,20 @@ const sections: Section[] = [
   },
   {
     id: "faq",
-    title: "FAQ",
+    title: "10. Masalah umum",
     body: (
       <div className="space-y-4">
         <div>
+          <p className="font-medium text-white">Semua produk tertulis &quot;Sold out&quot;?</p>
+          <p>Matikan <i>Track quantity</i> di Products atau isi stok. <Code>products.csv</Code> versi 2.0 sudah tanpa pelacakan stok.</p>
+        </div>
+        <div>
           <p className="font-medium text-white">Setelah upload tema, produk yang tampil malah snowboard/gift card?</p>
-          <p>Itu produk contoh bawaan Shopify. Tema tidak membawa produk; hapus produk contoh lalu import <Code>products.csv</Code> (langkah 2).</p>
+          <p>Itu produk contoh bawaan Shopify. Tema tidak membawa produk; hapus produk contoh lalu import <Code>products.csv</Code>.</p>
+        </div>
+        <div>
+          <p className="font-medium text-white">Mata uang tampil $?</p>
+          <p>Settings → Store details → Store currency → Rupiah (IDR).</p>
         </div>
         <div>
           <p className="font-medium text-white">Tombol atau menu membuka semua produk, bukan kategori tertentu?</p>
@@ -200,9 +207,31 @@ const sections: Section[] = [
         </div>
         <div>
           <p className="font-medium text-white">Bagaimana backup tema?</p>
-          <p>Online Store → Themes → ⋯ → <b>Download theme file</b>. File .zip dikirim ke email pemilik toko.</p>
+          <p>Online Store → Themes → ⋯ → <b>Download theme file</b>, atau <b>Duplicate</b> sebelum mengubah banyak hal.</p>
         </div>
       </div>
+    ),
+  },
+  {
+    id: "lisensi",
+    title: "11. Lisensi",
+    body: (
+      <ul className="list-disc space-y-2 pl-5">
+        <li><b>Lisensi Standar</b>: 1 pembelian = 1 toko Shopify. Agensi/freelancer boleh memasang untuk 1 klien per lisensi.</li>
+        <li><b>Lisensi Agency/Extended</b> (dijual terpisah) untuk beberapa toko klien.</li>
+        <li>Dilarang menjual ulang, membagikan, atau mendistribusikan file tema. Ketentuan lengkap di <Code>LISENSI.txt</Code>.</li>
+      </ul>
+    ),
+  },
+  {
+    id: "support",
+    title: "12. Support & update",
+    body: (
+      <ul className="list-disc space-y-2 pl-5">
+        <li><b>Support 6 bulan</b> sejak pembelian lewat formulir kontak di bawah. Sertakan nomor order, alamat toko (<Code>nama-toko.myshopify.com</Code>), langkah yang dilakukan, dan screenshot.</li>
+        <li><b>Update gratis selamanya</b>, dikirim lewat platform tempat Anda membeli. Pasang dengan upload zip versi baru sebagai tema baru, lalu Publish.</li>
+        <li>Kustomisasi di luar fitur tema bisa dipesan terpisah.</li>
+      </ul>
     ),
   },
 ];
@@ -218,7 +247,7 @@ export default function BasikDocsPage() {
         </span>
         <h1 className="mt-4 font-heading text-4xl font-extrabold text-white sm:text-5xl">BASIK</h1>
         <p className="mt-4 text-zinc-400">
-          Tema fashion casual untuk Shopify (Online Store 2.0). Panduan ini membawa toko Anda ke tampilan seperti live demo dalam beberapa menit.
+          Tema fashion casual untuk Shopify (Online Store 2.0) bergaya workwear editorial: header transparan, mega menu, foto tanpa terpotong. Versi 2.0.0. Panduan ini membawa toko Anda ke tampilan seperti live demo dalam beberapa menit.
         </p>
 
         <nav aria-label="Daftar isi" className="mt-10 rounded-2xl border border-white/10 bg-surface p-5">
