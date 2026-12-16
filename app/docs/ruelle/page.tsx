@@ -33,8 +33,9 @@ const sections: Section[] = [
     body: (
       <ul className="list-disc space-y-2 pl-5">
         <li>WordPress 6.6 atau lebih baru (diuji di 7.2), PHP 7.4 ke atas. Bisa di hosting apa pun atau di komputer sendiri dengan LocalWP.</li>
-        <li>Plugin gratis <b>Polylang</b> kalau ingin dua bahasa (Inggris + Indonesia). Tanpa Polylang, tema tetap jalan dalam satu bahasa.</li>
-        <li>Tidak perlu page builder. Semua diedit di editor bawaan WordPress (Gutenberg / Site Editor).</li>
+        <li><b>Plugin wajib: tidak ada.</b> Tema jalan tanpa plugin apa pun.</li>
+        <li><b>Plugin opsional: Polylang</b> (versi gratis sudah cukup) untuk dua bahasa (Inggris + Indonesia) dan tombol EN | ID.</li>
+        <li>Tidak perlu page builder, plugin import, atau plugin formulir. Semua diedit di editor bawaan WordPress (Gutenberg / Site Editor); reservasi lewat WhatsApp.</li>
       </ul>
     ),
   },
@@ -56,7 +57,8 @@ const sections: Section[] = [
         <li>Buka <b>Appearance → Ruelle Demo</b> → klik <b>Install demo content</b>.</li>
         <li>Enam halaman dibuat: Home, Menu, Our Story, Locations, Private Dining, Reservations. Home otomatis menjadi halaman depan.</li>
         <li>Dengan Polylang aktif, tiap halaman juga dibuat versi Indonesianya (<Code>/id/</Code>, <Code>/id/daftar-menu/</Code>, dan seterusnya) dan keduanya saling terhubung. Tombol <b>EN | ID</b> muncul di header.</li>
-        <li>Jalankan di situs baru. Halaman dengan alamat yang sama (mis. <Code>/menu/</Code>) akan diganti.</li>
+        <li>Permalink otomatis diatur ke <i>Post name</i> bila masih bawaan.</li>
+        <li>Jalankan di situs baru. Halaman dengan alamat yang sama (mis. <Code>/menu/</Code>) akan diganti. Bisa dijalankan ulang untuk kembali ke isi demo.</li>
       </ol>
     ),
   },
@@ -66,10 +68,10 @@ const sections: Section[] = [
     body: (
       <ul className="list-disc space-y-2 pl-5">
         <li><b>Teks, harga, foto</b>: Pages → buka halaman → klik blok dan ketik langsung.</li>
-        <li><b>Nama/logo restoran</b>: Settings → General → Site Title, atau ganti blok Site Title dengan Site Logo di header.</li>
+        <li><b>Nomor WhatsApp (satu tempat untuk semua tombol)</b>: <b>Appearance → Ruelle Settings</b>. Semua tombol WhatsApp di semua halaman, dua bahasa, dan footer mengambil nomor dari sini.</li>
+        <li><b>Nama restoran</b>: Settings → General → Site Title. <b>Logo</b>: Template Part Header → klik blok Logo → upload.</li>
         <li><b>Navigasi &amp; tombol Reserve</b>: Appearance → Editor → Patterns → Template Parts → <b>Header</b>.</li>
         <li><b>Alamat, jam buka, kontak di bawah</b>: Template Part <b>Footer</b>.</li>
-        <li><b>Nomor WhatsApp</b>: demo memakai <Code>6281200000000</Code>. Ganti di halaman Home (bagian reservasi), Private Dining, Reservations, dan footer. Format: kode negara tanpa tanda plus.</li>
         <li><b>Foto latar halaman dalam</b>: setiap halaman dalam dibuka dengan blok <b>Cover</b> berisi judul dan konten pertama. Klik area foto → <i>Replace</i> untuk mengganti foto; kegelapan diatur di <i>Overlay opacity</i>.</li>
       </ul>
     ),
@@ -81,7 +83,8 @@ const sections: Section[] = [
       <ul className="list-disc space-y-2 pl-5">
         <li><b>Tambah hidangan</b>: di halaman Menu, buka <b>List View</b>, pilih grup <Code>ruelle-menu-item</Code>, tekan <b>Ctrl+Shift+D</b> untuk duplikat, lalu ganti nama, deskripsi, dan harga.</li>
         <li><b>Tambah kategori</b>: inserter (+) → <b>Patterns → Ruelle → Menu: one category</b>. Isi HTML anchor-nya (Advanced → HTML anchor, mis. <Code>seafood</Code>), lalu tambahkan satu tombol di deretan tombol kategori di atas halaman dengan link <Code>#seafood</Code>.</li>
-        <li><b>Menu PDF</b>: upload PDF ke Media, salin URL-nya, tempel di tombol <b>Download PDF menu</b>.</li>
+        <li><b>Menu PDF</b>: contoh PDF sudah disertakan. Untuk membuat dari menu Anda sendiri, buka halaman Menu di browser → <b>Ctrl+P</b> → <i>Save as PDF</i> (tema otomatis mencetak versi terang tanpa foto). Upload ke Media, lalu tempel URL-nya di tombol <b>Download PDF menu</b>.</li>
+        <li><b>Petunjuk arah</b>: tombol <i>Get directions</i> membuka Google Maps; ganti teks setelah <Code>query=</Code> di link tombol dengan alamat Anda.</li>
       </ul>
     ),
   },
@@ -103,8 +106,9 @@ const sections: Section[] = [
     body: (
       <ul className="list-disc space-y-2 pl-5">
         <li><b>Warna dan font</b>: Appearance → Editor → <b>Styles</b>. Palet bawaan: Wine, Wine Dark, Cream, Sand, Gold, Ink. Latar default Ink dan teks Cream; untuk versi terang, ubah Background dan Text di Styles → Colors. Font Cormorant Garamond dan Jost sudah ada di dalam tema, jadi tidak memanggil Google Fonts.</li>
-        <li><b>Satu konsep gelap</b> di seluruh situs: latar foto, judul kapital, foto ber-bingkai emas, dan tombol emas. Susunannya berbeda di tiap halaman: beranda (hero, intro, kartu, jam buka, menu andalan, galeri), bab cerita per tahun (Our Story), daftar cabang berselang kiri-kanan (Locations), kartu ruangan berdampingan (Private Dining), papan menu (Menu), dan kartu booking + peta (Reservations).</li>
+        <li><b>Satu konsep gelap</b> di seluruh situs: latar foto, judul kapital, foto ber-bingkai emas, dan tombol emas. Susunannya berbeda di tiap halaman: beranda (hero, intro, kartu, jam buka, menu andalan, galeri), bab cerita per tahun (Our Story), daftar cabang berselang kiri-kanan (Locations), kartu ruangan berdampingan (Private Dining), papan menu (Menu), dan kartu booking + alamat cabang (Reservations).</li>
         <li><b>21 pattern siap pakai</b> di inserter → Patterns → Ruelle, untuk menyusun halaman baru dengan gaya yang sama.</li>
+        <li><b>Blog</b>: tampilan daftar artikel, artikel, arsip, pencarian, dan 404 sudah ada. Aktifkan lewat Settings → Reading → <i>Posts page</i> (pilih halaman kosong mis. &quot;Journal&quot;).</li>
         <li><b>Efek scroll</b>: blok naik pelan saat di-scroll dan foto header zoom halus saat dibuka. Efek otomatis mati bagi pengunjung yang mengaktifkan &quot;kurangi gerakan&quot; di perangkatnya.</li>
       </ul>
     ),
@@ -118,7 +122,7 @@ const sections: Section[] = [
         <li><b>Halaman Indonesia masih berbahasa Inggris</b>: pastikan Polylang aktif sebelum menekan Install demo content, lalu jalankan ulang demo.</li>
         <li><b>/id/ membuka /id/beranda/</b>: Languages → Settings → URL modifications → centang <i>The front page URL contains the language code instead of the page name</i>.</li>
         <li><b>Tombol EN | ID tidak muncul</b>: Polylang belum aktif atau bahasa belum ditambahkan.</li>
-        <li><b>Peta tidak tampil</b>: edit blok Custom HTML di halaman Reservations, tempel kode embed dari Google Maps (Share → Embed a map).</li>
+        <li><b>Tombol WhatsApp ke nomor lama</b>: ganti di Appearance → Ruelle Settings, bukan di tombolnya.</li>
       </ul>
     ),
   },
@@ -127,9 +131,10 @@ const sections: Section[] = [
     title: "8. Lisensi",
     body: (
       <ul className="list-disc space-y-2 pl-5">
-        <li>Kode tema berlisensi <b>GNU GPL v2</b> atau lebih baru, sama seperti WordPress.</li>
-        <li>Satu pembelian = support dan update untuk <b>1 situs</b>. Agensi/freelancer boleh memasang untuk 1 klien per pembelian; untuk beberapa klien, beli <b>Lisensi Agency</b> (dijual terpisah).</li>
-        <li>Font: SIL Open Font License. Foto demo: Unsplash License (boleh komersial), tetapi sebaiknya diganti dengan foto restoran sendiri. Detail di <Code>LISENSI.txt</Code>.</li>
+        <li><b>1 pembelian = 1 situs</b> (1 domain) milik Anda atau 1 klien. Freelancer/agency boleh memakai Ruelle untuk proyek klien: 1 lisensi per situs klien. Untuk banyak klien, beli <b>Lisensi Agency</b> (dijual terpisah). Situs staging untuk situs yang sama tidak dihitung.</li>
+        <li><b>Dilarang</b> menjual ulang, membagikan, atau mengunggah Ruelle apa adanya (atau dengan perubahan kecil) sebagai template, gratis maupun berbayar, termasuk memasukkannya ke paket template lain.</li>
+        <li>Kode PHP dan markup blok berlisensi GNU GPL v2+ (seperti WordPress); desain, CSS, JS, dokumentasi, dan teks demo milik Red Lens.</li>
+        <li>Font Cormorant Garamond &amp; Jost: SIL Open Font License (boleh komersial). <b>Foto demo dari Unsplash hanya untuk pratinjau</b>; ganti dengan foto restoran sendiri. Detail di <Code>LISENSI.txt</Code>.</li>
       </ul>
     ),
   },
@@ -137,11 +142,29 @@ const sections: Section[] = [
     id: "support",
     title: "9. Support & update",
     body: (
-      <ul className="list-disc space-y-2 pl-5">
-        <li><b>Support 6 bulan</b> sejak pembelian: bantuan pemasangan dan perbaikan bug tema lewat formulir kontak di bawah. Sertakan nomor order, alamat situs, langkah yang dilakukan, dan screenshot.</li>
-        <li><b>Update gratis selamanya</b>, dikirim lewat platform tempat Anda membeli. Pasang dengan Upload Theme → pilih zip versi baru → <i>Replace current with uploaded</i>. Isi halaman Anda tidak ikut berubah.</li>
-        <li>Kustomisasi di luar fitur tema bisa dipesan terpisah.</li>
-      </ul>
+      <>
+        <p className="mb-3"><b>Support 6 bulan</b> sejak pembelian, lewat formulir kontak di bawah. Sertakan nomor order, alamat situs, langkah yang dilakukan, dan screenshot.</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <p className="font-medium text-white">Termasuk</p>
+            <ul className="mt-2 list-disc space-y-1.5 pl-5">
+              <li>Bantuan memasang tema, Polylang, dan konten demo.</li>
+              <li>Cara memakai fitur: menu &amp; harga, jam buka, nomor WhatsApp, foto, dua bahasa.</li>
+              <li>Perbaikan bug pada tema Ruelle.</li>
+            </ul>
+          </div>
+          <div>
+            <p className="font-medium text-white">Tidak termasuk</p>
+            <ul className="mt-2 list-disc space-y-1.5 pl-5">
+              <li>Menulis/menerjemahkan konten, memotret, desain logo.</li>
+              <li>Kustomisasi di luar fitur tema (bisa dipesan terpisah).</li>
+              <li>Masalah hosting, domain, email, SSL, atau server.</li>
+              <li>Masalah dari plugin/tema lain atau kode yang diubah pihak lain.</li>
+            </ul>
+          </div>
+        </div>
+        <p className="mt-4"><b>Update gratis selamanya</b>, dikirim lewat platform tempat Anda membeli. Pasang dengan Upload Theme → pilih zip versi baru → <i>Replace current with uploaded</i>. Isi halaman Anda tidak ikut berubah.</p>
+      </>
     ),
   },
   {
