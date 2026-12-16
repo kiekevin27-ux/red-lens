@@ -70,7 +70,7 @@ const sections: Section[] = [
         <li><b>Navigasi &amp; tombol Reserve</b>: Appearance → Editor → Patterns → Template Parts → <b>Header</b>.</li>
         <li><b>Alamat, jam buka, kontak di bawah</b>: Template Part <b>Footer</b>.</li>
         <li><b>Nomor WhatsApp</b>: demo memakai <Code>6281200000000</Code>. Ganti di halaman Home (bagian reservasi), Private Dining, Reservations, dan footer. Format: kode negara tanpa tanda plus.</li>
-        <li><b>Foto header halaman</b>: klik foto besar di atas halaman → <i>Replace</i>. Kegelapan overlay diatur di panel blok Cover → <i>Overlay opacity</i>.</li>
+        <li><b>Foto latar halaman dalam</b>: setiap halaman dalam dibuka dengan blok <b>Cover</b> berisi judul dan konten pertama. Klik area foto → <i>Replace</i> untuk mengganti foto; kegelapan diatur di <i>Overlay opacity</i>.</li>
       </ul>
     ),
   },
@@ -80,7 +80,7 @@ const sections: Section[] = [
     body: (
       <ul className="list-disc space-y-2 pl-5">
         <li><b>Tambah hidangan</b>: di halaman Menu, buka <b>List View</b>, pilih grup <Code>ruelle-menu-item</Code>, tekan <b>Ctrl+Shift+D</b> untuk duplikat, lalu ganti nama, deskripsi, dan harga.</li>
-        <li><b>Tambah kategori</b>: inserter (+) → <b>Patterns → Ruelle → Menu category (one section)</b>. Ganti HTML anchor-nya (Advanced → HTML anchor) dan tambahkan tautannya di baris kategori di atas menu.</li>
+        <li><b>Tambah kategori</b>: inserter (+) → <b>Patterns → Ruelle → Menu: one category</b>. Isi HTML anchor-nya (Advanced → HTML anchor, mis. <Code>seafood</Code>), lalu tambahkan satu tombol di deretan tombol kategori di atas halaman dengan link <Code>#seafood</Code>.</li>
         <li><b>Menu PDF</b>: upload PDF ke Media, salin URL-nya, tempel di tombol <b>Download PDF menu</b>.</li>
       </ul>
     ),
@@ -103,7 +103,8 @@ const sections: Section[] = [
     body: (
       <ul className="list-disc space-y-2 pl-5">
         <li><b>Warna dan font</b>: Appearance → Editor → <b>Styles</b>. Palet bawaan: Wine, Wine Dark, Cream, Sand, Gold, Ink. Font Cormorant Garamond dan Jost sudah ada di dalam tema, jadi tidak memanggil Google Fonts.</li>
-        <li><b>23 pattern siap pakai</b> di inserter → Patterns → Ruelle: hero, intro, kartu foto, jam pagi/malam, menu andalan, galeri, ajakan reservasi, header halaman, cerita, profil chef, nilai, fasilitas, kartu lokasi, ruang privat, langkah booking, kontak + peta, FAQ.</li>
+        <li><b>Dua gaya halaman</b>: beranda terang bergaya editorial; halaman dalam gelap dengan latar foto, judul kapital, foto ber-bingkai emas, dan tombol emas. Susunannya berbeda di tiap halaman: bab cerita per tahun (Our Story), daftar cabang berselang kiri-kanan (Locations), kartu ruangan berdampingan (Private Dining), papan menu (Menu), dan kartu booking + peta (Reservations).</li>
+        <li><b>21 pattern siap pakai</b> di inserter → Patterns → Ruelle, untuk menyusun halaman baru dengan gaya yang sama.</li>
         <li><b>Efek scroll</b>: blok naik pelan saat di-scroll dan foto header zoom halus saat dibuka. Efek otomatis mati bagi pengunjung yang mengaktifkan &quot;kurangi gerakan&quot; di perangkatnya.</li>
       </ul>
     ),
