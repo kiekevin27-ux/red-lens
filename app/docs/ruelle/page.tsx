@@ -102,8 +102,8 @@ const sections: Section[] = [
     title: "6. Warna, font & pattern",
     body: (
       <ul className="list-disc space-y-2 pl-5">
-        <li><b>Warna dan font</b>: Appearance → Editor → <b>Styles</b>. Palet bawaan: Wine, Wine Dark, Cream, Sand, Gold, Ink. Font Cormorant Garamond dan Jost sudah ada di dalam tema, jadi tidak memanggil Google Fonts.</li>
-        <li><b>Dua gaya halaman</b>: beranda terang bergaya editorial; halaman dalam gelap dengan latar foto, judul kapital, foto ber-bingkai emas, dan tombol emas. Susunannya berbeda di tiap halaman: bab cerita per tahun (Our Story), daftar cabang berselang kiri-kanan (Locations), kartu ruangan berdampingan (Private Dining), papan menu (Menu), dan kartu booking + peta (Reservations).</li>
+        <li><b>Warna dan font</b>: Appearance → Editor → <b>Styles</b>. Palet bawaan: Wine, Wine Dark, Cream, Sand, Gold, Ink. Latar default Ink dan teks Cream; untuk versi terang, ubah Background dan Text di Styles → Colors. Font Cormorant Garamond dan Jost sudah ada di dalam tema, jadi tidak memanggil Google Fonts.</li>
+        <li><b>Satu konsep gelap</b> di seluruh situs: latar foto, judul kapital, foto ber-bingkai emas, dan tombol emas. Susunannya berbeda di tiap halaman: beranda (hero, intro, kartu, jam buka, menu andalan, galeri), bab cerita per tahun (Our Story), daftar cabang berselang kiri-kanan (Locations), kartu ruangan berdampingan (Private Dining), papan menu (Menu), dan kartu booking + peta (Reservations).</li>
         <li><b>21 pattern siap pakai</b> di inserter → Patterns → Ruelle, untuk menyusun halaman baru dengan gaya yang sama.</li>
         <li><b>Efek scroll</b>: blok naik pelan saat di-scroll dan foto header zoom halus saat dibuka. Efek otomatis mati bagi pengunjung yang mengaktifkan &quot;kurangi gerakan&quot; di perangkatnya.</li>
       </ul>
